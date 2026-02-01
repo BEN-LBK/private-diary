@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Private Diary App
+
+A Twitter/X-style private diary web application built with Next.js 14, TypeScript, and Tailwind CSS.
+
+## Features
+
+- ✨ Clean, minimalist post input box (Twitter-style compose)
+- 📜 Infinite scroll timeline feed
+- 🏷️ Mood/emotion tags (happy, sad, excited, calm, etc.)
+- 🖼️ Image upload support
+- 📅 Calendar quick navigation
+- 🎞️ "On This Day Last Year" feature
+- 💾 LocalStorage persistence (private, no backend)
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- LocalStorage for data persistence
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Data Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Diary entries are stored in localStorage with the following structure:
 
-## Learn More
+```typescript
+interface DiaryEntry {
+  id: string;
+  content: string;
+  mood: string;
+  images: string[];
+  createdAt: string;
+  updatedAt?: string;
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
